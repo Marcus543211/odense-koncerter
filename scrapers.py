@@ -211,7 +211,7 @@ def liveculture() -> list[Concert]:
             price = get_price(price_tag)
             status = event.select_one(".heroLabels__single--status")
             sold_out = "udsolgt" in status.text.lower() if status else False
-            img_url = best_from_srcset(event.select_one("a > .cover")["data-srcset"])
+            img_url = best_from_srcset(event.select_one("a > .cover")["srcset"])
             url = event.a["href"]
             concert = Concert(title, venue, date, price, sold_out, img_url, url)
             # Undersøg om det er comedy (alt andet er koncerter)
